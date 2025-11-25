@@ -83,6 +83,7 @@ if __name__ == "__main__":
                         },
                     },
                 },
+                "agent_name": "tool_agent",
             }
             return data
 

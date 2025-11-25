@@ -8,6 +8,11 @@
 **/*.tar.gz
 **/playground
 **/wandb
+**/qwen1.5-tool
+**/merged_hf_model
+**/multi-turn-grpo-qwen2.5-3b-sglang
+**/mem_snapshots
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

@@ -1,0 +1,31 @@
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+actor_rollout_ref:
+  rollout:
+    name: sglang
+    multi_turn:
+      enable: True
+      tool_config_path: /workspace/verl/examples/sglang_multiturn/gsm8k_tool_config.yaml
+      format: hermes
+      max_user_turns: 1
+      max_assistant_turns: 1
+
+
+data:
+  train_files: /workspace/verl/data/gsm8k_calc_tool/train.parquet
+  val_files: /workspace/verl/data/gsm8k_calc_tool/test.parquet
+  train_batch_size: 8
+  max_prompt_length: 512
+  max_response_length: 512
+
+trainer:
+  total_epochs: 1
+  n_gpus_per_node: 1
+  nnodes: 1
+  logger: '["console"]'
